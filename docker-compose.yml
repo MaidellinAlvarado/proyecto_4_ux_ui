@@ -1,0 +1,42 @@
+# ./docker-compose.yml
+version: '3.8'
+
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: gastos_db_container
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: gastos_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql 
+
+  backend:
+    build: ./backend
+    container_name: backend_api_container
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_USER=postgres
+      - DB_PASSWORD=admin
+      - DB_HOST=database
+      - DB_NAME=gastos_db
+      - DB_PORT=5432
+      - PORT=3000
+    depends_on:
+      - database
+
+  frontend:
+    build: ./frontend
+    container_name: frontend_app_container
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
