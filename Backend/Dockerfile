@@ -1,12 +1,11 @@
 # backend/Dockerfile
-FROM node:18-alpine
-
+FROM node:20-alpine
 WORKDIR /app
 
-# Copiar archivos de dependencias
+
 COPY package*.json ./
 
-# Instalar solo dependencias de producción para mantener la imagen ligera
+
 RUN npm install --production
 
 # Copiar el resto del código del backend

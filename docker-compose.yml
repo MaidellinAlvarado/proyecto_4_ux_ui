@@ -10,7 +10,7 @@ services:
       POSTGRES_PASSWORD: admin
       POSTGRES_DB: gastos_db
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql 
@@ -19,7 +19,7 @@ services:
     build: ./backend
     container_name: backend_api_container
     ports:
-      - "3000:3000"
+      - "4000:3000"
     environment:
       - DB_USER=postgres
       - DB_PASSWORD=admin
@@ -34,7 +34,7 @@ services:
     build: ./frontend
     container_name: frontend_app_container
     ports:
-      - "80:80"
+      - "8080:80"
     depends_on:
       - backend
 

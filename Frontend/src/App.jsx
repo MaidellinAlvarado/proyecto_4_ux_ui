@@ -9,7 +9,7 @@ function App() {
   const [categoria, setCategoria] = useState('Alimentación');
   const [error, setError] = useState('');
 
-  // 1. Obtener todos los gastos
+  // 1. Cargar los gastos al iniciar la app
   const obtenerGastos = async () => {
     try {
       const response = await axios.get('/api/gastos');
@@ -124,14 +124,12 @@ function App() {
           <div className="table-responsive">
             <table>
               <thead>
-                <thead>
-                  <tr>
-                    <th>Descripción</th>
-                    <th>Categoría</th>
-                    <th>Monto</th>
-                    <th>Acciones</th>
-                  </tr>
-                </thead>
+                <tr>
+                  <th>Descripción</th>
+                  <th>Categoría</th>
+                  <th>Monto</th>
+                  <th>Acciones</th>
+                </tr>
               </thead>
               <tbody>
                 {gastos.length === 0 ? (
